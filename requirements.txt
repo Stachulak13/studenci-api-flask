@@ -1,0 +1,6 @@
+Flask==2.2.5
+Werkzeug==2.2.3
+Flask-OAuthlib==0.9.6
+oauthlib==2.1.0
+cryptography
+python-dotenv

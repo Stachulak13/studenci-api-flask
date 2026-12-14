@@ -1,0 +1,288 @@
+{
+	"id": "da517ef1-58a0-4952-9ae6-5f933e9e0dad",
+	"name": "Student Grades MVP - API Tests",
+	"timestamp": "2026-12-13T20:38:41.298Z",
+	"collection_id": "54233609-0cb19311-2ee4-4a85-b7c7-29ad4d64897b",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 11,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-13T20:38:40.512Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "5e84f21b-245e-48fc-83e4-87fb11053119",
+			"name": "Request A (POST) - Create Student",
+			"url": "https://localhost:5000/students",
+			"time": 112,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status code is 201 Created": true,
+				"Response contains assigned student id": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains assigned student id": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				112
+			],
+			"allTests": [
+				{
+					"Status code is 201 Created": true,
+					"Response contains assigned student id": true
+				}
+			]
+		},
+		{
+			"id": "021a75a9-eb51-4379-a440-88524c495946",
+			"name": "Request B (GET - Success) - Get Student by ID",
+			"url": "https://localhost:5000/students/1",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 OK": true,
+				"Student last_name is Kowalska": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Student last_name is Kowalska": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code is 200 OK": true,
+					"Student last_name is Kowalska": true
+				}
+			]
+		},
+		{
+			"id": "9c91be99-3f55-425b-8574-aa126dc00d39",
+			"name": "Request C (GET - Fail) - Get Non-Existent Student",
+			"url": "https://localhost:5000/students/999",
+			"time": 14,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status code is 404 Not Found": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 Not Found": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				14
+			],
+			"allTests": [
+				{
+					"Status code is 404 Not Found": true
+				}
+			]
+		},
+		{
+			"id": "9cc5e621-5426-4dfe-93b4-80c43462e5ed",
+			"name": "Request D (PUT - Fail) - Update Grade Without Auth",
+			"url": "https://localhost:5000/students/1",
+			"time": 11,
+			"responseCode": {
+				"code": 401,
+				"name": "UNAUTHORIZED"
+			},
+			"tests": {
+				"Status code is 401 Unauthorized": true
+			},
+			"testPassFailCounts": {
+				"Status code is 401 Unauthorized": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 401 Unauthorized": true
+				}
+			]
+		},
+		{
+			"id": "4fddeb3d-ae95-4d8e-89c9-ae7e6abc9db9",
+			"name": "Request E (PUT - Success) - Update Grade With Basic Auth",
+			"url": "https://localhost:5000/students/1",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 OK": true,
+				"Updated grade is 5.0": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Updated grade is 5.0": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code is 200 OK": true,
+					"Updated grade is 5.0": true
+				}
+			]
+		},
+		{
+			"id": "8753bb2d-3c78-4f18-893d-b92b552c9103",
+			"name": "Request F (DELETE) - Delete Student",
+			"url": "https://localhost:5000/students/1",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200 OK": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200 OK": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 200 OK": true
+				}
+			]
+		},
+		{
+			"id": "f0915b90-1113-426d-a573-7f9cd1dda607",
+			"name": "Request G (Wlasny test 1) - GET After Deletion",
+			"url": "https://localhost:5000/students/1",
+			"time": 10,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status code is 404 Not Found after deletion": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 Not Found after deletion": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 404 Not Found after deletion": true
+				}
+			]
+		},
+		{
+			"id": "a19ba8b7-43ee-47d6-8c1e-36c08f026bc1",
+			"name": "Request H (Wlasny test 2) - PUT Non-Existent Student With Basic Auth",
+			"url": "https://localhost:5000/students/999",
+			"time": 16,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status code is 404 Not Found for non-existent student": true
+			},
+			"testPassFailCounts": {
+				"Status code is 404 Not Found for non-existent student": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"Status code is 404 Not Found for non-existent student": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 200,
+	"collection": {
+		"requests": [
+			{
+				"id": "5e84f21b-245e-48fc-83e4-87fb11053119",
+				"method": "POST"
+			},
+			{
+				"id": "021a75a9-eb51-4379-a440-88524c495946",
+				"method": "GET"
+			},
+			{
+				"id": "9c91be99-3f55-425b-8574-aa126dc00d39",
+				"method": "GET"
+			},
+			{
+				"id": "9cc5e621-5426-4dfe-93b4-80c43462e5ed",
+				"method": "PUT"
+			},
+			{
+				"id": "4fddeb3d-ae95-4d8e-89c9-ae7e6abc9db9",
+				"method": "PUT"
+			},
+			{
+				"id": "8753bb2d-3c78-4f18-893d-b92b552c9103",
+				"method": "DELETE"
+			},
+			{
+				"id": "f0915b90-1113-426d-a573-7f9cd1dda607",
+				"method": "GET"
+			},
+			{
+				"id": "a19ba8b7-43ee-47d6-8c1e-36c08f026bc1",
+				"method": "PUT"
+			}
+		]
+	}
+}
